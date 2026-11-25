@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c100d">
+<title>FeelGood Conduite · Auto-écoles</title>
+<meta name="description" content="FeelGood Conduite pour les auto-écoles : aider les jeunes conducteurs à continuer de progresser après le permis.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://feelgoodconduite.fr/auto-ecoles/">
+<link rel="icon" type="image/webp" href="img/logo.webp">
+<link rel="apple-touch-icon" href="img/logo.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FeelGood Conduite">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://feelgoodconduite.fr/auto-ecoles/">
+<meta property="og:title" content="FeelGood Conduite × Auto-écoles">
+<meta property="og:description" content="Le permis est une réussite. Bien conduire est une progression. Découvrez FeelGood en 9 écrans.">
+<meta property="og:image" content="https://feelgoodconduite.fr/auto-ecoles/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="57490624-2c99-49d0-a3ac-b786a88d68ae"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : direct, chaleureux, pro — une présentation pour les moniteurs, à lire au pouce.
+   IDEA   : une « story » de téléphone, comme un statut WhatsApp : on touche, on avance.
+   PICTURE: les vrais écrans de l'appli, Milo, et la route lumineuse de l'accueil.
+   COLOUR and TYPE : nuit vert profond, lime FeelGood, blanc ; Poppins comme l'appli.
+   LAYOUT : une colonne plein écran, barres de progression en haut, une idée par écran. */
+:root{color-scheme:dark;--bg:#0c100d;--ink:#f4f7f2;--mut:#aeb8ac;--dim:#7f897d;--lime:#c6f33a;--card:#f4f6ee;--dark:#1b231c;
+  --green:#4ade80;--blue:#8ab8ff;--orange:#ffb454;--red:#ff7a7a;--purple:#c4a5ff}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;background:#070a08}
+body{color:var(--ink);font:16px/1.45 Poppins,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+.app{position:relative;height:100vh;height:100dvh;max-width:520px;margin:0 auto;overflow:hidden;
+  background:radial-gradient(120% 70% at 85% 15%,#22361a 0%,rgba(34,54,26,0) 60%),radial-gradient(90% 60% at 10% 90%,#18260f 0%,rgba(24,38,15,0) 70%),var(--bg)}
+@media(min-width:560px){.app{border-left:1px solid #1f2a20;border-right:1px solid #1f2a20}}
+.top{position:absolute;inset:0 0 auto 0;z-index:5;padding:calc(env(safe-area-inset-top) + 10px) 16px 0;pointer-events:none}
+.bars{display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.bars i.on::after{transform:scaleX(1)}
+.brand{display:flex;align-items:center;gap:10px;margin-top:10px}
+.brand img{width:30px;height:30px}
+.brand b{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--lime)}
+.brand span{font-size:12px;color:var(--mut);font-weight:500}
+.fs{margin-left:auto;pointer-events:auto;width:40px;height:40px;border-radius:12px;border:1px solid #2c372d;background:rgba(12,16,13,.6);color:var(--ink);display:none;place-items:center;cursor:pointer}
+.fs svg{width:18px;height:18px}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 76px) 20px calc(env(safe-area-inset-bottom) + 80px)}
+.t{font-size:clamp(25px,7.4vw,34px);line-height:1.08;font-weight:700;text-wrap:balance;position:relative;z-index:1}
+.t em{font-style:normal;color:var(--lime);display:block}
+.p{color:var(--mut);font-size:15px;position:relative;z-index:1}
+.p strong{color:var(--lime);font-weight:600}
+.vis{flex:1;min-height:140px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.vis img{max-height:100%;width:auto;object-fit:contain}
+.card{border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.road{position:absolute;left:-12px;bottom:0;width:120%;max-width:none;z-index:0;opacity:.95;pointer-events:none}
+/* révélation */
+.r{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.s.in .r{opacity:1;transform:none}
+.s.in .r:nth-child(2){transition-delay:.08s}.s.in .r:nth-child(3){transition-delay:.16s}.s.in .r:nth-child(4){transition-delay:.24s}.s.in .r:nth-child(5){transition-delay:.32s}.s.in .r:nth-child(6){transition-delay:.4s}
+@media(prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}.hint svg{animation:none!important}}
+/* écran 1 */
+.s1 .vis img{max-height:min(100%,440px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.hint{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);position:relative;z-index:1;align-self:flex-end}
+.hint svg{width:18px;height:18px;color:var(--lime);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+/* écran 2 */
+.duo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:10px;align-items:center}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chip{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.chip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime);flex:none}
+.chip.l{color:var(--lime)}
+/* écran 3 */
+.axes{display:flex;flex-direction:column;gap:9px;position:relative;z-index:1}
+.ax{display:flex;align-items:center;gap:12px}
+.ax img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex:none}
+.ax b{display:block;font-size:15px;line-height:1.2}
+.ax small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+/* écran 5 */
+.milo{position:relative;display:flex;justify-content:center}
+.milo::before{content:"";position:absolute;width:min(50vw,200px);aspect-ratio:1;border-radius:50%;background:rgba(198,243,58,.12);top:50%;left:50%;transform:translate(-50%,-50%)}
+.milo img{position:relative;height:min(22vh,190px);width:auto}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--c)}
+.row b{color:var(--c);font-size:14px;flex:none;width:108px}
+.row span{font-size:14px;line-height:1.3}
+/* écran 6 */
+.tabs{display:flex;background:rgba(255,255,255,.07);border-radius:14px;padding:4px;gap:4px;position:relative;z-index:2}
+.tabs button{flex:1;border:0;border-radius:10px;padding:10px 6px;min-height:44px;font:600 14px Poppins,sans-serif;color:var(--mut);background:transparent;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--lime);color:var(--dark)}
+.tabs button:focus-visible,.btn:focus-visible,.nav button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.podium{background:var(--card);border-radius:18px;padding:16px 14px 12px;color:var(--dark);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;height:min(30vh,230px)}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;text-align:center}
+.col .nm{font-weight:700;font-size:13px;line-height:1.2}
+.col .pt{font-weight:700;font-size:12px;color:#4c5a1a;white-space:nowrap}
+.col img{width:min(15vw,62px);height:auto;margin:6px 0}
+.bar{width:100%;border-radius:10px 10px 6px 6px;display:grid;place-items:start center;padding-top:6px;font-weight:700;font-size:20px;transition:height .55s cubic-bezier(.2,.8,.2,1)}
+.note{font-size:12px;color:#6b746a;margin-top:8px}
+.prizes{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700;font-size:17px}
+.tag{color:var(--lime);font-weight:600;font-size:15px}
+/* écran 7 */
+.goals{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:18px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.who{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;color:var(--dark);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.who small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--c)}
+.ring{position:relative;width:min(30vw,128px);aspect-ratio:1;margin:10px auto 6px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:#e2e8d2}.ring .fg{stroke:#9bd61a;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.1s ease}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,9vw,38px)}
+.who span{font-weight:700;font-size:15px}
+.vsb{width:42px;height:42px;border-radius:50%;background:var(--lime);color:var(--dark);display:grid;place-items:center;font-weight:700;font-size:13px}
+.q{font-size:20px;font-weight:700;line-height:1.2}.q em{font-style:normal;color:var(--lime)}
+/* écran 8 */
+.vid{flex:1;min-height:200px;display:flex;justify-content:center;position:relative;z-index:1}
+.vid video{height:100%;max-height:62vh;aspect-ratio:9/16;border-radius:22px;border:6px solid #111311;outline:1px solid #4e5250;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.steps{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.steps div{display:flex;gap:10px;align-items:center}
+.steps i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--dark);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+/* écran 9 */
+.end{display:flex;align-items:center;gap:6px;justify-content:center}
+.end img:first-child{height:min(20vh,150px);width:auto}
+.end img:last-child{width:min(22vw,96px)}
+.cta{background:var(--lime);color:var(--dark);border-radius:18px;padding:16px 18px;position:relative;z-index:1;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.cta b{display:block;font-size:19px;line-height:1.2}
+.cta a{color:var(--dark);font-weight:600;font-size:15px;text-decoration:none;display:inline-block;margin-top:6px}
+.cta p{font-size:14px;margin-top:2px}
+.stores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:relative;z-index:1}
+.btn{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:56px;border-radius:14px;text-decoration:none;text-align:center;line-height:1.15}
+.btn small{font-size:11px}.btn b{font-size:16px}
+.apple{background:#000;color:#fff;border:1px solid #8a8f8b}.apple small{color:#d9ded8}
+.droid{border:1px dashed #5a615c;color:#d9ded8;background:rgba(30,37,32,.8)}.droid small{color:var(--mut)}.droid b{font-size:14px}
+/* navigation */
+.nav{position:absolute;inset:auto 0 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:0 14px calc(env(safe-area-inset-bottom) + 12px);pointer-events:none}
+.nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid #2c372d;background:rgba(12,16,13,.75);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
+.nav button[disabled]{opacity:0;pointer-events:none}
+.nav svg{width:20px;height:20px}
+.nav .count{font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="bars" id="bars"></div>
+    <div class="brand">
+      <img src="img/logo.webp" alt="FeelGood Conduite">
+      <b>FEELGOOD CONDUITE</b><span>/ Auto-écoles</span>
+      <button class="fs" id="fs" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+
+  <main class="deck" id="deck">
+    <section class="s s1" aria-label="1 sur 9">
+      <h1 class="t r">Le permis est une réussite.<em>Bien conduire est une progression.</em></h1>
+      <p class="p r">Donner aux jeunes conducteurs et à leurs parents les moyens de suivre, comprendre et améliorer leur conduite après le permis.</p>
+      <div class="vis r"><img src="img/phone.webp" alt="Accueil de l'appli FeelGood Conduite"></div>
+      <div class="hint r">Touchez ou glissez pour continuer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <img class="road" src="img/route.webp" alt="">
+    </section>
+
+    <section class="s" aria-label="2 sur 9">
+      <h2 class="t r">Il conduit.<em>FeelGood analyse.</em></h2>
+      <p class="p r">Chaque trajet est détecté et analysé automatiquement. À l'arrivée, le conducteur découvre ses résultats et ses axes de progression.</p>
+      <div class="duo r"><img class="card" src="img/map.webp" alt="Carte d'un trajet analysé"><img class="card" src="img/points.webp" alt="Points rapides du trajet"></div>
+      <div class="chips r"><span class="chip l">100 % smartphone</span><span class="chip">Aucun boîtier</span><span class="chip">Aucune manipulation en roulant</span></div>
+    </section>
+
+    <section class="s" aria-label="3 sur 9">
+      <h2 class="t r">Pour continuer à progresser,<em>il faut comprendre sa conduite.</em></h2>
+      <div class="vis r" style="flex:0 1 auto;max-height:32vh"><img class="card" src="img/radar.webp" alt="Profil de conduite sur 5 axes"></div>
+      <div class="axes r" id="axes"></div>
+    </section>
+
+    <section class="s" aria-label="4 sur 9">
+      <h2 class="t r">Ne plus simplement rouler.<em>Se voir progresser.</em></h2>
+      <img class="card r" style="max-height:20vh;object-fit:contain;align-self:center" src="img/indice.webp" alt="Indice moyen 84 sur 100">
+      <img class="card r" style="max-height:36vh;object-fit:contain;align-self:center" src="img/evolution.webp" alt="Évolution de l'indice de sérénité sur 7 jours">
+      <p class="r" style="font-weight:700;font-size:17px">Un indice sur 100. <span style="color:var(--lime)">Des progrès visibles.</span></p>
+      <p class="r" style="font-size:12px;color:var(--dim)">Indicateurs smartphone non homologués.</p>
+    </section>
+
+    <section class="s" aria-label="5 sur 9">
+      <h2 class="t r">Des données, c'est bien.<em>Les comprendre, c'est mieux.</em></h2>
+      <div class="milo r"><img src="img/milo.webp" alt="Milo, la mascotte FeelGood"></div>
+      <p class="p r"><strong>Milo</strong>, la mascotte de FeelGood, montre à chaque jeune ses points forts et ses axes de progression, dans la continuité de ce qu'il a appris à l'auto-école.</p>
+      <div class="rows r">
+        <div class="row" style="--c:var(--green)"><b>Points forts</b><span>Valoriser les acquis de la formation</span></div>
+        <div class="row" style="--c:var(--orange)"><b>Axes de travail</b><span>Repérer les habitudes à corriger</span></div>
+        <div class="row" style="--c:var(--blue)"><b>Rappels</b><span>Retrouver les bons réflexes de l'auto-école</span></div>
+      </div>
+    </section>
+
+    <section class="s" aria-label="6 sur 9">
+      <h2 class="t r">Et si bien conduire devenait un jeu ?<em>Jouer pour progresser.</em></h2>
+      <div class="tabs r" role="tablist" id="tabs">
+        <button role="tab" aria-selected="true" data-b="0">Entre amis</button>
+        <button role="tab" aria-selected="false" data-b="1">Classement général</button>
+      </div>
+      <div class="podium r"><div class="pod" id="pod"></div><p class="note">Exemple illustratif · 10 à 30 pts par trajet</p></div>
+      <div class="prizes r"><span style="color:var(--blue)">Défis</span><span style="color:var(--orange)">Jeux-concours</span><span style="color:var(--lime)">Récompenses</span></div>
+      <p class="tag r">Mieux conduire, pas rouler davantage.</p>
+    </section>
+
+    <section class="s" aria-label="7 sur 9">
+      <h2 class="t r">Et si les parents<em>relevaient aussi le défi ?</em></h2>
+      <div class="goals r"><span style="color:var(--blue)">Suivre la progression.</span><span style="color:var(--green)">Valoriser les efforts.</span><span style="color:var(--purple)">Accompagner vers l'autonomie.</span></div>
+      <div class="vs r">
+        <div class="who" style="--c:#2f6fd6"><small>PARENT</small><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" data-v="86"/></svg><b data-n="86">0</b></div><span>Papa</span></div>
+        <div class="vsb">VS</div>
+        <div class="who" style="--c:#1e8e4e"><small>JEUNE</small><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" data-v="92"/></svg><b data-n="92">0</b></div><span>Hugo</span></div>
+      </div>
+      <p class="r" style="font-size:12px;color:var(--dim)">Illustration · futur défi familial</p>
+      <p class="q r">Qui sera le meilleur <em>conducteur de la famille ?</em></p>
+    </section>
+
+    <section class="s" aria-label="8 sur 9">
+      <h2 class="t r">L'appli en vidéo.<em>Ce que voient les jeunes.</em></h2>
+      <div class="vid r"><video id="video" src="video.mp4" poster="img/video-affiche.jpg" controls playsinline preload="metadata"></video></div>
+      <div class="steps r">
+        <div><i>1</i>Un bouton, et c'est parti</div>
+        <div><i>2</i>Une note claire à chaque trajet</div>
+        <div><i>3</i>Des défis entre amis</div>
+      </div>
+    </section>
+
+    <section class="s" aria-label="9 sur 9">
+      <h2 class="t r">Vous leur apprenez à conduire.<em>Ensemble, donnons-leur envie de continuer à progresser.</em></h2>
+      <p class="p r">FeelGood souhaite fédérer les auto-écoles alsaciennes pour valoriser les acquis de la formation et récompenser les comportements responsables.</p>
+      <div class="end r"><img src="img/milo-fete.webp" alt="Milo content"><img src="img/logo.webp" alt="Logo FeelGood Conduite"></div>
+      <div class="cta r"><b>Découvrir. Tester. Échanger.</b>
+        <a href="https://feelgoodconduite.fr" target="_blank" rel="noopener">feelgoodconduite.fr</a>
+        <p>contact@feelgoodconduite.fr</p></div>
+      <div class="stores r">
+        <a class="btn apple" href="https://apps.apple.com/fr/app/feelgood-conduite/id6808385275" target="_blank" rel="noopener"><small>Télécharger sur</small><b>l'App Store</b></a>
+        <div class="btn droid"><small>Android</small><b>Bientôt sur Google Play</b></div>
+      </div>
+      <img class="road" src="img/route.webp" alt="" style="position:relative;left:-20px;width:115%;margin-top:auto;margin-bottom:-64px;flex:none">
+    </section>
+  </main>
+
+  <div class="nav">
+    <button id="prev" aria-label="Écran précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span class="count" id="count">1 / 9</span>
+    <button id="next" aria-label="Écran suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+<script>
+{
+  const AXES = [
+    ['rond-point', 'Anticipation des ronds-points', 'Ralentir avant d’entrer, choisir la bonne voie', 'var(--green)'],
+    ['stop', 'Respect des stops', 'Marquer l’arrêt complet, à chaque fois', 'var(--red)'],
+    ['vitesse-50', 'Adaptation de la vitesse', 'Rester sous la limite, de la ville à l’autoroute', 'var(--orange)'],
+    ['conduite-douce', 'Douceur de conduite', 'Moins de freinages et d’accélérations brusques', 'var(--blue)'],
+    ['telephone', 'Attention au volant', 'Pas de téléphone pendant le trajet', 'var(--purple)'],
+  ];
+  document.getElementById('axes').innerHTML = AXES.map(([ic, t, d, c]) =>
+    `<div class="ax"><img src="img/ic-${ic}.webp" alt=""><div><b style="color:${c}">${t}</b><small>${d}</small></div></div>`).join('');
+
+  const BOARDS = [
+    [['Léa', 1180, '02', 2], ['Lucas', 1240, '01', 1], ['Hugo', 1090, '03', 3]],
+    [['Thomas', 2275, '09', 2], ['Inès', 2335, '04', 1], ['Emma', 1830, '12', 3]],
+  ];
+  const H = { 1: 62, 2: 46, 3: 34 }, COL = { 1: '#f7d774', 2: '#b9d3ff', 3: '#f5b78e' };
+  const fmt = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
+  const pod = document.getElementById('pod');
+  const drawBoard = (k) => {
+    pod.innerHTML = BOARDS[k].map(([n, p, av, rk]) =>
+      `<div class="col"><span class="nm">${n}</span><span class="pt">${fmt(p)} pts</span><img src="img/av${av}.webp" alt=""><div class="bar" style="height:0;background:${COL[rk]}" data-h="${H[rk]}">${rk}</div></div>`).join('');
+    requestAnimationFrame(() => requestAnimationFrame(() => pod.querySelectorAll('.bar').forEach((b) => { b.style.height = b.dataset.h + '%'; })));
+  };
+  drawBoard(0);
+  document.getElementById('tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    drawBoard(+b.dataset.b);
+  });
+
+  const deck = document.getElementById('deck');
+  const slides = [...deck.children];
+  const N = slides.length;
+  const bars = document.getElementById('bars');
+  bars.innerHTML = slides.map(() => '<i></i>').join('');
+  const video = document.getElementById('video');
+  const prev = document.getElementById('prev'), next = document.getElementById('next'), count = document.getElementById('count');
+  let cur = -1;
+
+  const countUp = (s) => {
+    s.querySelectorAll('.fg').forEach((c) => { c.style.strokeDashoffset = String(283 * (1 - c.dataset.v / 100)); });
+    s.querySelectorAll('[data-n]').forEach((el) => {
+      const end = +el.dataset.n, t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  };
+  const setCur = (i) => {
+    if (i === cur) return;
+    cur = i;
+    slides.forEach((s, k) => s.classList.toggle('in', k === i));
+    [...bars.children].forEach((b, k) => b.classList.toggle('on', k <= i));
+    prev.disabled = i === 0; next.disabled = i === N - 1;
+    count.textContent = (i + 1) + ' / ' + N;
+    if (slides[i].querySelector('.ring')) countUp(slides[i]);
+    if (slides[i].querySelector('.pod')) drawBoard(+(document.querySelector('#tabs [aria-selected=true]').dataset.b));
+    if (!slides[i].contains(video) && !video.paused) video.pause();
+  };
+  const go = (i) => { i = Math.max(0, Math.min(N - 1, i)); deck.scrollTo({ left: i * deck.clientWidth, behavior: 'smooth' }); };
+
+  let raf = 0;
+  deck.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => setCur(Math.round(deck.scrollLeft / deck.clientWidth)));
+  }, { passive: true });
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+  // Toucher à gauche = retour, ailleurs = suivant (sauf sur les boutons, liens et la vidéo)
+  deck.addEventListener('click', (e) => {
+    if (e.target.closest('a,button,video,.tabs')) return;
+    const r = deck.getBoundingClientRect();
+    if (e.clientX - r.left < r.width * 0.3) go(cur - 1); else go(cur + 1);
+  });
+  window.addEventListener('resize', () => deck.scrollTo({ left: cur * deck.clientWidth }));
+
+  const fs = document.getElementById('fs');
+  if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+    fs.style.display = 'grid';
+    fs.addEventListener('click', () => {
+      try {
+        const d = document.documentElement;
+        if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else (d.requestFullscreen || d.webkitRequestFullscreen).call(d).catch?.(() => {});
+      } catch (err) { /* plein écran refusé : on reste en page normale */ }
+    });
+  }
+  setCur(0);
+}
+</script>
+</body>
+</html>
