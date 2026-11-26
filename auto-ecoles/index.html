@@ -15,7 +15,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://feelgoodconduite.fr/auto-ecoles/">
 <meta property="og:title" content="FeelGood Conduite × Auto-écoles">
-<meta property="og:description" content="Le permis est une réussite. Bien conduire est une progression. Découvrez FeelGood en 9 écrans.">
+<meta property="og:description" content="Le permis est une réussite. Bien conduire est une progression. Découvrez FeelGood en 10 écrans.">
 <meta property="og:image" content="https://feelgoodconduite.fr/auto-ecoles/apercu.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -139,6 +139,43 @@ img{display:block;max-width:100%}
 .btn small{font-size:11px}.btn b{font-size:16px}
 .apple{background:#000;color:#fff;border:1px solid #8a8f8b}.apple small{color:#d9ded8}
 .droid{border:1px dashed #5a615c;color:#d9ded8;background:rgba(30,37,32,.8)}.droid small{color:var(--mut)}.droid b{font-size:14px}
+/* écran espace parent */
+.milo.sm::before{width:min(36vw,150px)}
+.pr{display:flex;flex-direction:column;gap:7px;position:relative;z-index:1}
+.pr div{display:flex;gap:12px;align-items:center;padding:9px 13px;border-radius:14px;background:rgba(255,255,255,.06)}
+.pr svg{width:26px;height:26px;flex:none}
+.pr span{font-size:15px;line-height:1.3}.pr b{font-weight:700}
+.motto{text-align:center;font-weight:600;font-size:17px;line-height:1.35;position:relative;z-index:1}
+.motto em{font-style:normal;color:var(--lime)}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--blue);position:relative;z-index:1}
+.duo2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;position:relative;z-index:1}
+.duo2 .pr div{padding:8px 10px;gap:9px;align-items:flex-start}
+.duo2 .pr svg{width:20px;height:20px;margin-top:1px}
+.duo2 .pr span{font-size:13.5px;line-height:1.28}
+.ph img{width:100%;height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.motto{margin-top:0}
+.orbit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px;align-items:center;position:relative;z-index:1;margin:auto 0}
+.orbit .col{display:flex;flex-direction:column;gap:18px}
+.orbit .bottom{grid-column:1/-1;display:flex;justify-content:center;margin-top:-18px;position:relative;z-index:2}
+.orbit .bottom .pc{flex-direction:row;padding:9px 14px;background:#1a211b}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.pc svg{width:24px;height:24px;flex:none}
+.pc span{font-size:12.5px;line-height:1.25}.pc b{font-weight:700}
+/* écran partenariat */
+.win{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:relative;z-index:1}
+.wc{display:flex;flex-direction:column;gap:6px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.wc svg{width:30px;height:30px}
+.wc b{font-size:15.5px;line-height:1.2;color:var(--c)}
+.wc span{font-size:13.5px;line-height:1.35;color:var(--ink)}
+.zero{margin-top:auto;background:var(--lime);color:var(--dark);border-radius:18px;padding:18px;text-align:center;position:relative;z-index:1;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.zero b{display:block;font-size:clamp(24px,7vw,30px);line-height:1.1}
+.zero span{display:block;font-size:15px;font-weight:600;margin-top:6px}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;position:relative;z-index:1;margin:auto 0}
+.hub .wc{min-height:178px;padding:16px 14px;border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c) 4%,transparent) 75%),#0f1410}
+.hub .wc:nth-child(2),.hub .wc:nth-child(4){align-items:flex-end;text-align:right}
+.hub .wc:nth-child(3),.hub .wc:nth-child(4){justify-content:flex-end}
+.hub .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;background:#0c100d;border:5px solid #0c100d;box-shadow:0 0 0 3px rgba(198,243,58,.5),0 0 36px rgba(198,243,58,.45);display:grid;place-items:center}
+.hub .core img{width:100%;height:100%;border-radius:50%}
 /* navigation */
 .nav{position:absolute;inset:auto 0 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:0 14px calc(env(safe-area-inset-bottom) + 12px);pointer-events:none}
 .nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid #2c372d;background:rgba(12,16,13,.75);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
@@ -159,7 +196,7 @@ img{display:block;max-width:100%}
   </div>
 
   <main class="deck" id="deck">
-    <section class="s s1" aria-label="1 sur 9">
+    <section class="s s1" aria-label="1 sur 10">
       <h1 class="t r">Le permis est une réussite.<em>Bien conduire est une progression.</em></h1>
       <p class="p r">Donner aux jeunes conducteurs et à leurs parents les moyens de suivre, comprendre et améliorer leur conduite après le permis.</p>
       <div class="vis r"><img src="img/phone.webp" alt="Accueil de l'appli FeelGood Conduite"></div>
@@ -167,20 +204,33 @@ img{display:block;max-width:100%}
       <img class="road" src="img/route.webp" alt="">
     </section>
 
-    <section class="s" aria-label="2 sur 9">
+    <section class="s" aria-label="2 sur 10">
+      <p class="kicker r">PARTENARIAT</p>
+      <h2 class="t r">Un partenariat<em>où tout le monde y gagne.</em></h2>
+      <div class="hub r">
+        <div class="wc" style="--c:#4ade80"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><b>Votre auto‑école</b><span>Un service en plus à proposer à vos élèves, sans aucun coût.</span></div>
+        <div class="wc" style="--c:#8ab8ff"><svg viewBox="0 0 24 24" fill="none" stroke="#8ab8ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg><b>Vos élèves</b><span>Une appli gratuite pour continuer à progresser après le permis.</span></div>
+        <div class="wc" style="--c:#c4a5ff"><svg viewBox="0 0 24 24" fill="none" stroke="#c4a5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>Les parents</b><span>À terme, un mois d’espace parent offert par votre auto‑école.</span></div>
+        <div class="wc" style="--c:#ffb454"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><b>FeelGood Conduite</b><span>Une communauté qui grandit grâce à votre recommandation.</span></div>
+        <div class="core"><img src="img/logo.webp" alt="FeelGood Conduite"></div>
+      </div>
+      <p class="motto r">Recommander FeelGood,<br><em>c’est prolonger votre formation.</em></p>
+    </section>
+
+    <section class="s" aria-label="3 sur 10">
       <h2 class="t r">Il conduit.<em>FeelGood analyse.</em></h2>
       <p class="p r">Chaque trajet est détecté et analysé automatiquement. À l'arrivée, le conducteur découvre ses résultats et ses axes de progression.</p>
       <div class="duo r"><img class="card" src="img/map.webp" alt="Carte d'un trajet analysé"><img class="card" src="img/points.webp" alt="Points rapides du trajet"></div>
       <div class="chips r"><span class="chip l">100 % smartphone</span><span class="chip">Aucun boîtier</span><span class="chip">Aucune manipulation en roulant</span></div>
     </section>
 
-    <section class="s" aria-label="3 sur 9">
+    <section class="s" aria-label="4 sur 10">
       <h2 class="t r">Pour continuer à progresser,<em>il faut comprendre sa conduite.</em></h2>
       <div class="vis r" style="flex:0 1 auto;max-height:32vh"><img class="card" src="img/radar.webp" alt="Profil de conduite sur 5 axes"></div>
       <div class="axes r" id="axes"></div>
     </section>
 
-    <section class="s" aria-label="4 sur 9">
+    <section class="s" aria-label="5 sur 10">
       <h2 class="t r">Ne plus simplement rouler.<em>Se voir progresser.</em></h2>
       <img class="card r" style="max-height:20vh;object-fit:contain;align-self:center" src="img/indice.webp" alt="Indice moyen 84 sur 100">
       <img class="card r" style="max-height:36vh;object-fit:contain;align-self:center" src="img/evolution.webp" alt="Évolution de l'indice de sérénité sur 7 jours">
@@ -188,7 +238,7 @@ img{display:block;max-width:100%}
       <p class="r" style="font-size:12px;color:var(--dim)">Indicateurs smartphone non homologués.</p>
     </section>
 
-    <section class="s" aria-label="5 sur 9">
+    <section class="s" aria-label="6 sur 10">
       <h2 class="t r">Des données, c'est bien.<em>Les comprendre, c'est mieux.</em></h2>
       <div class="milo r"><img src="img/milo.webp" alt="Milo, la mascotte FeelGood"></div>
       <p class="p r"><strong>Milo</strong>, la mascotte de FeelGood, montre à chaque jeune ses points forts et ses axes de progression, dans la continuité de ce qu'il a appris à l'auto-école.</p>
@@ -199,7 +249,7 @@ img{display:block;max-width:100%}
       </div>
     </section>
 
-    <section class="s" aria-label="6 sur 9">
+    <section class="s" aria-label="7 sur 10">
       <h2 class="t r">Et si bien conduire devenait un jeu ?<em>Jouer pour progresser.</em></h2>
       <div class="tabs r" role="tablist" id="tabs">
         <button role="tab" aria-selected="true" data-b="0">Entre amis</button>
@@ -210,19 +260,26 @@ img{display:block;max-width:100%}
       <p class="tag r">Mieux conduire, pas rouler davantage.</p>
     </section>
 
-    <section class="s" aria-label="7 sur 9">
-      <h2 class="t r">Et si les parents<em>relevaient aussi le défi ?</em></h2>
-      <div class="goals r"><span style="color:var(--blue)">Suivre la progression.</span><span style="color:var(--green)">Valoriser les efforts.</span><span style="color:var(--purple)">Accompagner vers l'autonomie.</span></div>
-      <div class="vs r">
-        <div class="who" style="--c:#2f6fd6"><small>PARENT</small><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" data-v="86"/></svg><b data-n="86">0</b></div><span>Papa</span></div>
-        <div class="vsb">VS</div>
-        <div class="who" style="--c:#1e8e4e"><small>JEUNE</small><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45" data-v="92"/></svg><b data-n="92">0</b></div><span>Hugo</span></div>
+    <section class="s" aria-label="8 sur 10">
+      <p class="kicker r">ESPACE PARENT</p>
+      <h2 class="t r">Un espace bienveillant<em>pour accompagner son enfant.</em></h2>
+      <p class="p r">Suivre la progression de son enfant, en toute confiance.</p>
+      <div class="orbit r">
+        <div class="col">
+          <div class="pc" style="--c:#4ade80"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Valoriser ses <b>points forts</b></span></div>
+          <div class="pc" style="--c:#ff7a7a"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Comprendre ses <b>axes de travail</b></span></div>
+        </div>
+        <div class="ph"><img src="img/phone-parent.webp" alt="Accueil de l'espace parent dans l'appli"></div>
+        <div class="col">
+          <div class="pc" style="--c:#8ab8ff"><svg viewBox="0 0 24 24" fill="none" stroke="#8ab8ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/><path d="M13 17V9"/><path d="M18 17V5"/></svg><span>Encourager ses <b>progrès</b></span></div>
+          <div class="pc" style="--c:#c4a5ff"><svg viewBox="0 0 24 24" fill="none" stroke="#c4a5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Il choisit de <b>partager ou non</b> ses trajets</span></div>
+        </div>
+        <div class="bottom"><div class="pc" style="--c:#ffb454"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>À terme, des <b>défis en famille</b></span></div></div>
       </div>
-      <p class="r" style="font-size:12px;color:var(--dim)">Illustration · futur défi familial</p>
-      <p class="q r">Qui sera le meilleur <em>conducteur de la famille ?</em></p>
+      <p class="motto r">Accompagner sans surveiller.<br><em>Encourager sans juger.</em></p>
     </section>
 
-    <section class="s" aria-label="8 sur 9">
+    <section class="s" aria-label="9 sur 10">
       <h2 class="t r">L'appli en vidéo.<em>Ce que voient les jeunes.</em></h2>
       <div class="vid r"><video id="video" src="video.mp4" poster="img/video-affiche.jpg" controls playsinline preload="metadata"></video></div>
       <div class="steps r">
@@ -232,7 +289,7 @@ img{display:block;max-width:100%}
       </div>
     </section>
 
-    <section class="s" aria-label="9 sur 9">
+    <section class="s" aria-label="10 sur 10">
       <h2 class="t r">Vous leur apprenez à conduire.<em>Ensemble, donnons-leur envie de continuer à progresser.</em></h2>
       <p class="p r">FeelGood souhaite fédérer les auto-écoles alsaciennes pour valoriser les acquis de la formation et récompenser les comportements responsables.</p>
       <div class="end r"><img src="img/milo-fete.webp" alt="Milo content"><img src="img/logo.webp" alt="Logo FeelGood Conduite"></div>
