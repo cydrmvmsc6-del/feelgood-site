@@ -155,15 +155,15 @@ p{margin:0}
 .pied .mention{flex-basis:100%;font-size:12px}
 .pied .demo-video{display:none}
 @media(max-width:820px){.fin .wrap{grid-template-columns:1fr;padding:56px 0}}
-.p-tete{background:var(--nuit);color:#fff}
-.fil{font-size:13px;color:var(--brume);padding:22px 0 0}
-.fil a{color:var(--brume)}
-.p-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;padding:30px 0 70px}
-.p-hero h1{font-size:clamp(38px,5.4vw,70px);margin:14px 0 22px}
-.p-hero h1 em{font-style:normal;color:var(--feuille)}
-.p-hero .sur{color:var(--feuille)}
-.p-hero .chapo{font-size:20px;color:var(--brume);max-width:32em;margin-bottom:28px}
-.p-hero img{width:min(300px,72vw);margin-inline:auto}
+.fil{font-size:13px;color:var(--voile);padding:8px 0 0}
+.fil a{color:var(--voile)}
+.p-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:26px 0 0}
+.p-hero>div{padding-bottom:56px}
+.p-hero h1{font-size:clamp(40px,5.6vw,76px);margin:16px 0 22px}
+.p-hero h1 em{font-style:normal;color:var(--citron)}
+.p-hero .sur{color:var(--citron)}
+.p-hero .chapo{font-size:clamp(17px,1.6vw,20px);color:#dbe5d8;max-width:32em;margin-bottom:28px}
+.p-hero>img{width:min(290px,70vw);margin:0 auto -70px;position:relative;z-index:1;transform:rotate(3deg);filter:drop-shadow(0 30px 60px #c8f23045);align-self:end}
 .voir{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
 .voir article{border-radius:26px;padding:30px}
 .voir .oui{background:#fff;border:1px solid #dfe5d6}
@@ -179,7 +179,7 @@ p{margin:0}
 .pas li{counter-increment:pas;background:#fff;border:1px solid #dfe5d6;border-radius:18px;padding:18px 20px 18px 66px;position:relative}
 .pas li::before{content:counter(pas);position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--citron);display:grid;place-items:center;font-family:var(--titre);font-weight:800}
 .pas b{display:block}
-@media(max-width:820px){.p-hero{grid-template-columns:1fr}.voir{grid-template-columns:1fr}}
+@media(max-width:820px){.p-hero{grid-template-columns:1fr;gap:0}.p-hero>div{padding-bottom:36px}.p-hero>img{margin-bottom:-56px}.voir{grid-template-columns:1fr}}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .trio article{background:#fff;border:1px solid #dfe5d6;border-radius:26px;padding:28px}
 .trio article:first-child{background:var(--nuit);color:#fff;border-color:var(--nuit)}
