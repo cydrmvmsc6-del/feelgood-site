@@ -41,11 +41,13 @@ p{margin:0}
 .marque{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--titre);font-weight:800;font-size:21px;letter-spacing:-.01em;line-height:1}
 .marque img{width:46px;height:46px;border-radius:50%}
 .marque span span{display:block;font-family:var(--texte);font-size:10px;letter-spacing:.3em;font-weight:700;color:var(--citron);margin-top:4px}
-.tete nav{display:flex;gap:26px;align-items:center;font-size:15px}
-.tete nav a{text-decoration:none;color:#dfe8dc}
-.tete nav a:hover{color:var(--citron)}
-.tete nav .pastille{background:var(--citron);color:var(--nuit);font-weight:700;padding:9px 18px;border-radius:99px}
-@media(max-width:820px){.tete nav a:not(.pastille){display:none}}
+.tete{flex-wrap:wrap;gap:12px 20px}
+.tete .liens{display:flex;gap:4px;align-items:center;font-size:15px;margin-left:auto}
+.tete .liens a{padding:8px 14px;border-radius:99px;color:#dfe8dc;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.tete .liens a:hover{background:#ffffff14;color:#fff}
+.tete .liens a[aria-current]{background:#c8f2301f;color:var(--citron);font-weight:700;box-shadow:inset 0 0 0 1px #c8f23055}
+.tete .pastille{background:var(--citron);color:var(--nuit);font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px;text-decoration:none;white-space:nowrap}
+@media(max-width:820px){.tete{padding:14px 0 12px}.tete .pastille{margin-left:auto}.tete .liens{order:3;flex-basis:100%;margin:0;overflow-x:auto;scrollbar-width:none}.tete .liens a{padding:7px 12px;font-size:14px}}
 
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:34px 0 0}
 .hero .sur{color:var(--citron)}
@@ -153,10 +155,7 @@ p{margin:0}
 .pied .mention{flex-basis:100%;font-size:12px}
 .pied .demo-video{display:none}
 @media(max-width:820px){.fin .wrap{grid-template-columns:1fr;padding:56px 0}}
-.p-tete{background:#fff;border-bottom:1px solid #dfe5d6}
-.p-tete .tete nav a{color:var(--encre)}
-.p-tete .tete nav a:hover{color:var(--feuille)}
-.p-tete .marque span span{color:var(--feuille)}
+.p-tete{background:var(--nuit);color:#fff}
 .fil{font-size:13px;color:var(--brume);padding:22px 0 0}
 .fil a{color:var(--brume)}
 .p-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;padding:30px 0 70px}
