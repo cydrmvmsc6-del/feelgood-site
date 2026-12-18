@@ -155,8 +155,6 @@ p{margin:0}
 .pied .mention{flex-basis:100%;font-size:12px}
 .pied .demo-video{display:none}
 @media(max-width:820px){.fin .wrap{grid-template-columns:1fr;padding:56px 0}}
-.fil{font-size:13px;color:var(--voile);padding:8px 0 0}
-.fil a{color:var(--voile)}
 .p-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:26px 0 0}
 .p-hero>div{padding-bottom:56px}
 .p-hero h1{font-size:clamp(40px,5.6vw,76px);margin:16px 0 22px}
