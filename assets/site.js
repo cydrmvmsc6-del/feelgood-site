@@ -1,0 +1,74 @@
+// FeelGood Conduite — site vitrine. Deux petites choses : la vidéo du téléphone et les chiffres réels.
+
+// 1. Vidéo : elle ne se charge qu'une fois la page affichée, muette. Le son s'active au clic.
+(function () {
+  var film = document.getElementById('film'), son = document.getElementById('son');
+  if (!film) return;
+  var lancer = function () { film.play().catch(function () {}); };
+  if (document.readyState === 'complete') lancer(); else window.addEventListener('load', lancer);
+  if (son) son.addEventListener('click', function () {
+    film.muted = !film.muted;
+    son.textContent = film.muted ? 'Activer le son' : 'Couper le son';
+    lancer();
+  });
+})();
+
+// 2. Chiffres de la communauté : totaux publics servis par le serveur de l'app, recalculés une fois
+//    par jour. Si le serveur ne répond pas, on reprend le dernier relevé gardé dans le navigateur ;
+//    sinon la page garde ce qui est écrit dans le HTML. Aucun chiffre n'est inventé ici.
+(function () {
+  var bloc = document.getElementById('chiffres');
+  if (!bloc) return;
+  var URL_STATS = 'https://app.feelgoodconduite.fr/api/public/stats';
+  var CLE = 'fg-chiffres';
+  var COULEURS = { km: '#C8F230', trips: '#2bc48a', indice: '#8b85ff', phoneFreePct: '#e0a63a' };
+  var fr = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'); };
+  var entier = function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; };
+
+  function courbe(vals, couleur, id) {
+    var pts = (vals || []).filter(entier);
+    if (pts.length < 4 || pts.length !== vals.length) return '';
+    var W = 200, H = 54, lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), d = hi - lo || 1;
+    var xy = pts.map(function (v, i) { return (i * W / (pts.length - 1)).toFixed(1) + ',' + (H - 6 - (v - lo) / d * (H - 14)).toFixed(1); }).join(' ');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="' + couleur + '" stop-opacity=".35"/><stop offset="1" stop-color="' + couleur + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<polygon points="0,' + H + ' ' + xy + ' ' + W + ',' + H + '" fill="url(#' + id + ')"/><polyline points="' + xy + '" fill="none" stroke="' + couleur + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+  }
+
+  function afficher(s) {
+    if (!s || !entier(s.km) || s.km < 1000) return false; // réponse vide ou incomplète : on ne touche à rien
+    var visibles = 0;
+    ['km', 'trips', 'indice', 'phoneFreePct'].forEach(function (k) {
+      var carte = bloc.querySelector('[data-kpi="' + k + '"]');
+      if (!carte) return;
+      var v = s[k];
+      if (!entier(v) || (k === 'trips' && v < 10)) { if (k !== 'km') carte.hidden = true; return; }
+      carte.querySelector('[data-val]').textContent = fr(v);
+      if (k === 'trips') {
+        var cmp = carte.querySelector('[data-cmp]');
+        cmp.innerHTML = entier(s.autoPct) ? '<b>' + fr(s.autoPct) + '\u00a0%</b> détectés tout seuls' : 'depuis le lancement';
+      }
+      var ancienne = carte.querySelector('svg');
+      if (ancienne) ancienne.remove();
+      carte.insertAdjacentHTML('beforeend', courbe(s.spark && s.spark[k], COULEURS[k], 'fg-' + k));
+      carte.hidden = false;
+      visibles++;
+    });
+    // Les deux cartes fixes (0 €, 0 boîtier) laissent la place quand les quatre chiffres sont là.
+    bloc.querySelectorAll('[data-fixe]').forEach(function (c) { c.hidden = visibles >= 4; });
+    var date = document.getElementById('chiffres-date');
+    var jour = /^\d{4}-\d{2}-\d{2}$/.test(s.updatedAt || '') ? new Date(s.updatedAt + 'T12:00:00Z') : null;
+    if (date && jour) {
+      date.innerHTML = '<i></i>Chiffres réels, mis à jour le ' + jour.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    }
+    return true;
+  }
+
+  var memoire = null;
+  try { memoire = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (e) {}
+  if (memoire) afficher(memoire);
+  if (!window.fetch) return;
+  fetch(URL_STATS, { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) { if (afficher(s)) { try { localStorage.setItem(CLE, JSON.stringify(s)); } catch (e) {} } })
+    .catch(function () {});
+})();
