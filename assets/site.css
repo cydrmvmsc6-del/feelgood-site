@@ -112,7 +112,7 @@ p{margin:0}
 .duo .visuel img{width:min(290px,70vw)}
 .duo .cadre{border:6px solid var(--encre);border-radius:34px;overflow:hidden;width:min(280px,70vw);box-shadow:14px 14px 0 var(--citron)}
 .duo .paire{position:relative;justify-content:flex-start;width:min(430px,100%);margin-inline:auto;padding-bottom:50px}
-.duo .paire .cadre{width:min(250px,56vw);aspect-ratio:9/18.4}
+.duo .paire .cadre{width:min(250px,56vw);aspect-ratio:780/1696}
 .duo .paire .cadre img{width:100%;height:100%;object-fit:cover;object-position:top}
 .duo .paire .cadre.nuit{border-color:#000;background:#0a0a0a;box-shadow:0 30px 60px -24px #0009;position:relative;z-index:1;transform:rotate(-3deg)}
 .duo .paire .cadre:last-child{position:absolute;right:0;bottom:0;transform:rotate(4deg)}
