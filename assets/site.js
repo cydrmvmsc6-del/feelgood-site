@@ -82,3 +82,11 @@
     .then(function (s) { if (afficher(s)) { try { localStorage.setItem(CLE, JSON.stringify(s)); } catch (e) {} } })
     .catch(function () {});
 })();
+
+// 3. Menu sur téléphone : il défile de côté ; on amène la page en cours au centre.
+(function () {
+  var a = document.querySelector('.liens a[aria-current]');
+  if (!a) return;
+  var n = a.parentElement;
+  if (n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2;
+})();
