@@ -310,3 +310,18 @@ p{margin:0}
 .etapes-rdv small{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--nuit);background:var(--citron);border-radius:99px;padding:3px 10px;margin-bottom:12px}
 @media(max-width:820px){.etapes-rdv{grid-template-columns:1fr 1fr}.app .tuiles.t3{grid-template-columns:1fr 1fr}}
 @media(max-width:430px){.etapes-rdv{grid-template-columns:1fr}}
+.histoire{max-width:720px}
+.histoire p{font-size:19px;line-height:1.7;color:#3f4d42;margin-top:20px}
+.histoire p:first-of-type{font-size:22px;color:var(--encre)}
+.fondateurs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.fondateur{background:var(--nuit-2);border-radius:28px;padding:28px;box-shadow:inset 0 0 0 1px #ffffff14;display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center}
+.fondateur .photo{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2f4a37,#16241b);display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:44px;color:var(--citron);box-shadow:0 0 0 4px var(--citron);overflow:hidden}
+.fondateur .photo img{width:100%;height:100%;object-fit:cover}
+.fondateur h3{font-size:28px}
+.fondateur .role{display:inline-block;margin:8px 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--nuit);background:var(--citron);border-radius:99px;padding:3px 10px}
+.fondateur p{color:#dbe5d8;font-size:16px;line-height:1.5}
+.reperes-l{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.reperes-l li{border-top:3px solid var(--encre);padding-top:14px}
+.reperes-l b{display:block;font-family:var(--titre);font-weight:800;font-size:26px;line-height:1.1}
+.reperes-l span{color:var(--brume);font-size:16px}
+@media(max-width:820px){.fondateurs{grid-template-columns:1fr}.fondateur{grid-template-columns:84px 1fr;padding:22px;gap:16px}.fondateur .photo{width:84px;height:84px;font-size:32px}.reperes-l{grid-template-columns:1fr}.histoire p{font-size:17px}.histoire p:first-of-type{font-size:19px}}
