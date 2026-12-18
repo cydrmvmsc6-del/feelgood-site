@@ -1,16 +1,25 @@
 // FeelGood Conduite — site vitrine. Deux petites choses : la vidéo du téléphone et les chiffres réels.
 
-// 1. Vidéo : elle ne se charge qu'une fois la page affichée, muette. Le son s'active au clic.
+// 1. Vidéo du téléphone : elle démarre seule, muette. Si le téléphone refuse le démarrage automatique
+//    (mode économie d'énergie, par exemple), le bouton devient « Lire la vidéo » et un appui sur
+//    l'image la lance. Une fois lancée, le bouton sert à activer ou couper le son.
 (function () {
   var film = document.getElementById('film'), son = document.getElementById('son');
   if (!film) return;
-  var lancer = function () { film.play().catch(function () {}); };
-  if (document.readyState === 'complete') lancer(); else window.addEventListener('load', lancer);
+  film.muted = true;
+  var lancer = function () { var p = film.play(); if (p && p.catch) p.catch(function () {}); };
+  var libelle = function () {
+    if (!son) return;
+    son.textContent = film.paused ? '\u25B6 Lire la vidéo' : (film.muted ? 'Activer le son' : 'Couper le son');
+  };
+  ['playing', 'pause', 'volumechange'].forEach(function (e) { film.addEventListener(e, libelle); });
+  film.addEventListener('click', function () { if (film.paused) lancer(); else film.pause(); });
   if (son) son.addEventListener('click', function () {
+    if (film.paused) { lancer(); return; }
     film.muted = !film.muted;
-    son.textContent = film.muted ? 'Activer le son' : 'Couper le son';
-    lancer();
   });
+  if (document.readyState === 'complete') lancer(); else window.addEventListener('load', lancer);
+  setTimeout(libelle, 1500);
 })();
 
 // 2. Chiffres de la communauté : totaux publics servis par le serveur de l'app, recalculés une fois
