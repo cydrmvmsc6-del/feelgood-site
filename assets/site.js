@@ -69,6 +69,7 @@
     if (date && jour) {
       date.innerHTML = '<i></i>Chiffres réels, mis à jour le ' + jour.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
     }
+    bloc.hidden = false; // bloc « en direct seulement » (page Qui sommes-nous) : visible une fois les vrais chiffres reçus
     return true;
   }
 

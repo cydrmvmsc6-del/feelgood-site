@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="57490624-2c99-49d0-a3ac-b786a88d68ae"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://feelgoodconduite.fr/#org", "name": "FeelGood Conduite", "url": "https://feelgoodconduite.fr/", "logo": "https://feelgoodconduite.fr/assets/logo.webp", "email": "contact@feelgoodconduite.fr", "sameAs": ["https://www.tiktok.com/@feelgoodconduite", "https://www.instagram.com/feelgoodconduite/", "https://www.facebook.com/profile.php?id=61595802960338"], "founder": [{"@type": "Person", "name": "Thomas Mallard", "jobTitle": "Cofondateur", "image": "https://feelgoodconduite.fr/assets/thomas.webp"}, {"@type": "Person", "name": "Roberto Marcalo", "jobTitle": "Cofondateur", "image": "https://feelgoodconduite.fr/assets/roberto.webp"}]}, {"@type": "AboutPage", "@id": "https://feelgoodconduite.fr/qui-sommes-nous/", "url": "https://feelgoodconduite.fr/qui-sommes-nous/", "name": "Qui sommes-nous", "inLanguage": "fr", "about": {"@id": "https://feelgoodconduite.fr/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://feelgoodconduite.fr/#org", "name": "FeelGood Conduite", "url": "https://feelgoodconduite.fr/", "logo": "https://feelgoodconduite.fr/assets/logo.webp", "email": "contact@feelgoodconduite.fr", "sameAs": ["https://www.tiktok.com/@feelgoodconduite", "https://www.instagram.com/feelgoodconduite/", "https://www.facebook.com/profile.php?id=61595802960338"], "founder": [{"@type": "Person", "name": "Roberto Marcalo", "jobTitle": "Cofondateur", "image": "https://feelgoodconduite.fr/assets/roberto.webp"}, {"@type": "Person", "name": "Thomas Mallard", "jobTitle": "Cofondateur", "image": "https://feelgoodconduite.fr/assets/thomas.webp"}]}, {"@type": "AboutPage", "@id": "https://feelgoodconduite.fr/qui-sommes-nous/", "url": "https://feelgoodconduite.fr/qui-sommes-nous/", "name": "Qui sommes-nous", "inLanguage": "fr", "about": {"@id": "https://feelgoodconduite.fr/#org"}}]}</script>
 </head>
 <body>
 <div class="sombre">
@@ -47,7 +47,7 @@
     <div>
       <p class="sur">Qui sommes-nous</p>
       <h1>Deux Alsaciens, et une idée <em>née d'un permis.</em></h1>
-      <p class="chapo">FeelGood Conduite a été imaginé par deux collègues, Thomas et Roberto, le jour où un jeune de la famille a décroché son permis.</p>
+      <p class="chapo">FeelGood Conduite a été imaginé par deux collègues, Roberto et Thomas, le jour où un jeune de la famille a décroché son permis.</p>
       <div class="stores">
         <a class="btn btn-citron" href="https://apps.apple.com/fr/app/feelgood-conduite/id6808385275"><small>Télécharger sur</small>l'App Store</a>
         <a class="btn btn-contour" href="https://play.google.com/store/apps/details?id=com.base6a0378f1a863c7c3ea00c725.app"><small>Disponible sur</small>Google Play</a>
@@ -75,12 +75,12 @@
   <h2>Deux collègues, en Alsace.</h2>
   <div class="fondateurs">
     <article class="fondateur">
-      <div class="photo"><img src="/assets/thomas.webp" alt="Portrait de Thomas Mallard, cofondateur de FeelGood Conduite" width="480" height="480" loading="lazy" decoding="async"></div>
-      <div><h3>Thomas Mallard</h3><span class="role">Cofondateur</span><p>Ingénieur, il développe l'application et son moteur d'analyse des trajets.</p></div>
-    </article>
-    <article class="fondateur">
       <div class="photo"><img src="/assets/roberto.webp" alt="Portrait de Roberto Marcalo, cofondateur de FeelGood Conduite" width="480" height="480" loading="lazy" decoding="async"></div>
       <div><h3>Roberto Marcalo</h3><span class="role">Cofondateur</span><p>À l'origine de l'idée, il porte le partenariat avec les auto-écoles.</p></div>
+    </article>
+    <article class="fondateur">
+      <div class="photo"><img src="/assets/thomas.webp" alt="Portrait de Thomas Mallard, cofondateur de FeelGood Conduite" width="480" height="480" loading="lazy" decoding="async"></div>
+      <div><h3>Thomas Mallard</h3><span class="role">Cofondateur</span><p>Ingénieur, il développe l'application et son moteur d'analyse des trajets.</p></div>
     </article>
   </div>
 </div></section>
@@ -96,8 +96,16 @@
   <ul class="reperes-l">
     <li><b>Octobre 2026</b><span>Sortie sur l'App Store</span></li>
     <li><b>Décembre 2026</b><span>Sortie sur Google Play</span></li>
-    <li><b>50 000 km</b><span>de trajets analysés fin 2026</span></li>
   </ul>
+  <div class="chiffres" id="chiffres" data-direct-seulement hidden style="padding:54px 0 0;background:none">
+    <div class="haut"><h3 style="font-size:clamp(24px,2.8vw,34px)">Où nous en sommes aujourd'hui.</h3><span class="direct" id="chiffres-date"></span></div>
+    <ul class="kpis">
+      <li class="kpi phare" data-kpi="km" hidden><div class="lab">Kilomètres analysés</div><div class="val"><span data-val></span><small>km</small></div><div class="cmp">depuis le lancement</div></li>
+      <li class="kpi" data-kpi="trips" hidden><div class="lab">Trajets analysés</div><div class="val"><span data-val></span></div><div class="cmp" data-cmp></div></li>
+      <li class="kpi" data-kpi="indice" hidden><div class="lab">Indice de sérénité moyen</div><div class="val"><span data-val></span><small>/100</small></div><div class="cmp">sur les 7 derniers jours</div></li>
+      <li class="kpi" data-kpi="phoneFreePct" hidden><div class="lab">Trajets sans téléphone</div><div class="val"><span data-val></span><small>%</small></div><div class="cmp">sur les 7 derniers jours</div></li>
+    </ul>
+  </div>
 </div></section>
 
 <section class="bloc ecoles" style="padding-top:0"><div class="wrap">
@@ -145,6 +153,6 @@
   </nav>
   <p class="mention">Indicateurs calculés par le smartphone, non homologués. Écrans réels de l'application, données de démonstration.</p>
 </div></footer>
-<script defer src="/assets/site.js?v=2"></script>
+<script defer src="/assets/site.js?v=3"></script>
 </body>
 </html>
