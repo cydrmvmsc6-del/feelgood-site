@@ -90,3 +90,9 @@
   var n = a.parentElement;
   if (n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2;
 })();
+
+// 4. Bandeau du jeu concours de lancement : disparaît tout seul après le tirage au sort (31 janvier 2027).
+(function () {
+  var b = document.querySelector('.bandeau-jeu');
+  if (b && Date.now() > Date.parse('2027-02-01T00:00:00+01:00')) b.remove();
+})();
