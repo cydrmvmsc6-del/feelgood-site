@@ -7,7 +7,7 @@
   --citron:#C8F230;      /* accent de la marque */
   --feuille:#4f8a10;     /* vert lisible sur clair */
   --papier:#f6f8ef;      /* fond clair */
-  --brume:#657166;       /* texte secondaire sur clair */
+  --brume:#5a665b;       /* texte secondaire sur clair */
   --voile:#a9b8ab;       /* texte secondaire sur sombre */
   --titre:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;
   --texte:'DM Sans',Arial,sans-serif;
@@ -82,7 +82,7 @@ p{margin:0}
 .kpi svg{display:block;width:calc(100% + 40px);margin:auto -20px 0;height:54px}
 .bloc{padding:86px 0}
 .bloc h2{font-size:clamp(34px,5vw,62px);margin:10px 0 18px}
-.bloc .sur{color:var(--feuille)}
+.bloc .sur{color:#3d6b0c}
 .bloc .intro{font-size:19px;color:var(--brume);max-width:34em}
 .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
 .etape{background:#fff;border:1px solid #dfe5d6;border-radius:26px;padding:26px 26px 0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
@@ -211,7 +211,7 @@ p{margin:0}
 .trio article{background:#fff;border:1px solid #dfe5d6;border-radius:26px;padding:28px}
 .trio article:first-child{background:var(--nuit);color:#fff;border-color:var(--nuit)}
 .trio article:first-child p{color:var(--voile)}
-.trio .sur{color:var(--feuille)}
+.trio .sur{color:#3d6b0c}
 .trio article:first-child .sur{color:var(--citron)}
 .trio h3{font-size:26px;margin:10px 0 10px}
 .trio p{color:var(--brume);font-size:16px}
