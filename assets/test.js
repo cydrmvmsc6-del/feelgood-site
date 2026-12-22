@@ -69,7 +69,8 @@
     var c = el('div', 'tq-carte');
     var n = el('div', 'tq-note', String(total)); n.appendChild(el('small', '', ' /100'));
     var t = el('h2', '', p[1]); t.tabIndex = -1;
-    c.appendChild(n); c.appendChild(t); c.appendChild(el('p', '', p[2]));
+    var ph = el('img', 'tq-photo'); ph.src = '/assets/profil-' + p[3] + '.webp'; ph.alt = ''; ph.width = 720; ph.height = 720;
+    c.appendChild(ph); c.appendChild(n); c.appendChild(t); c.appendChild(el('p', '', p[2]));
     if (defi != null) c.appendChild(el('p', 'tq-defi', total > defi ? 'Défi gagné : tu bats les ' + defi + '/100 !' : total === defi ? 'Égalité parfaite : ' + defi + '/100 aussi !' : 'Raté : il fallait battre ' + defi + '/100. Une revanche ?')).style.margin = '18px auto 0';
     var u = el('ul', 'tq-axes');
     cles.forEach(function (k) {
