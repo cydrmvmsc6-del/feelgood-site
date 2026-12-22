@@ -414,3 +414,16 @@ a.g-carte:hover .couv svg{transform:rotate(-2deg) scale(1.06)}
 /* Menu : sept entrées, il passe sur une deuxième ligne plutôt que de se tasser */
 @media(max-width:1180px){.tete .pastille{margin-left:auto}.tete .liens{order:3;flex-basis:100%;margin:0 0 0 -10px;overflow-x:auto;scrollbar-width:none}}
 @media(max-width:820px){.tete .liens{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.g-hero-2{grid-template-columns:1fr;gap:28px}.g-route{grid-auto-flow:row;gap:18px}.g-route::before{left:9px;right:auto;top:10px;bottom:10px;width:4px;height:auto;background:linear-gradient(180deg,var(--citron),#C8F23055)}.g-route li{padding:0 0 0 38px}.g-temps{flex-direction:column}.g-tuiles{grid-template-columns:1fr}.guide .g-panneaux{grid-template-columns:1fr 1fr}.g-deux-barres{grid-template-columns:1fr}.g-barres{height:140px}.g-parent{grid-template-columns:120px 1fr;gap:16px}.g-visu{padding:20px}}
+
+/* Barre « Télécharger » sur mobile (22/12/2026) */
+.barre-dl{display:none}
+@media(max-width:820px){
+.barre-dl{display:flex;align-items:center;gap:12px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:var(--nuit);color:#fff;border-radius:20px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px #0006;transform:translateY(160%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.barre-dl.visible{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.barre-dl img{width:40px;height:40px;border-radius:50%;flex:none}
+.barre-dl p{margin:0;flex:1;min-width:0;line-height:1.2}
+.barre-dl p b{display:block;font-family:var(--titre);font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barre-dl p span{display:block;font-size:12.5px;color:#c9d4c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barre-dl .btn{min-height:44px;padding:8px 16px;font-size:15px;border-radius:13px;flex:none}
+.barre-dl button{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+}

@@ -90,3 +90,37 @@
   var n = a.parentElement;
   if (n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2;
 })();
+
+// 5. Barre « Télécharger » en bas de l'écran sur mobile (22/12/2026) :
+//    apparaît après le haut de page, se cache quand la partie Télécharger ou le pied de page est à l'écran,
+//    envoie vers Google Play sur Android, et peut être fermée (pour la visite en cours).
+(function () {
+  var b = document.getElementById('barre-dl');
+  if (!b) return;
+  var a = b.querySelector('a');
+  if (/Android/i.test(navigator.userAgent)) {
+    a.href = 'https://play.google.com/store/apps/details?id=com.base6a0378f1a863c7c3ea00c725.app';
+  }
+  var ferme = false;
+  try { ferme = sessionStorage.getItem('fg-barre') === '0'; } catch (e) {}
+  var cibles = [document.getElementById('telecharger'), document.querySelector('footer.pied')].filter(Boolean);
+  var aLEcran = 0;
+  function maj() {
+    b.classList.toggle('visible', !ferme && window.scrollY > 500 && aLEcran === 0);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) { e.target.fgVisible = e.isIntersecting; });
+      aLEcran = cibles.filter(function (c) { return c.fgVisible; }).length;
+      maj();
+    });
+    cibles.forEach(function (c) { io.observe(c); });
+  }
+  window.addEventListener('scroll', maj, { passive: true });
+  b.querySelector('button').addEventListener('click', function () {
+    ferme = true;
+    try { sessionStorage.setItem('fg-barre', '0'); } catch (e) {}
+    maj();
+  });
+  maj();
+})();
