@@ -464,3 +464,109 @@ a.g-carte:hover .couv svg{transform:rotate(-2deg) scale(1.06)}
 .barre-dl .btn{min-height:44px;padding:8px 16px;font-size:15px;border-radius:13px;flex:none}
 .barre-dl button{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 }
+
+/* Version téléphone (22/12/2026) */
+.menu-btn{display:none}
+@media(max-width:820px){
+/* Menu repliable */
+.menu-btn{display:grid;place-content:center;gap:7px;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff14;cursor:pointer;padding:0}
+.menu-btn i{display:block;width:20px;height:2.5px;border-radius:2px;background:#fff;transition:transform .2s}
+.tete.ouvert .menu-btn i:first-child{transform:translateY(4.75px) rotate(45deg)}
+.tete.ouvert .menu-btn i:last-child{transform:translateY(-4.75px) rotate(-45deg)}
+.tete{gap:12px 10px}
+.tete .liens{display:none;-webkit-mask-image:none;mask-image:none}
+.tete.ouvert .liens{display:grid;gap:0;margin:0;background:var(--nuit-2);border-radius:20px;padding:6px 18px;overflow:visible}
+.tete .liens a,.tete .liens a[aria-current]{padding:14px 0;font-size:17px;border-radius:0;background:none;box-shadow:none}
+.tete .liens a+a{border-top:1px solid #ffffff17}
+/* Rythme */
+.bloc{padding:44px 0}
+.bloc h2{font-size:clamp(29px,8.2vw,40px);margin:8px 0 12px}
+.bloc .intro{font-size:17px;line-height:1.5}
+.hero h1,.p-hero h1{font-size:clamp(40px,11.4vw,58px);margin:12px 0 14px}
+.hero .chapo{margin-bottom:22px}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stores .btn{padding:9px 16px}
+.hero-droite .tel{width:min(230px,60vw);border-radius:32px}
+.hero-droite .milo{width:104px;left:4%}
+.p-hero>img{width:min(230px,58vw)}
+.route{height:60px}
+/* Chiffres : deux par ligne */
+.chiffres{padding:56px 0 0}
+.kpis{grid-template-columns:1fr 1fr;gap:10px}
+.kpi{min-height:0;border-radius:18px;padding:15px 15px 0}
+.kpis:has([data-fixe]:not([hidden])) .phare{grid-column:span 2}
+.kpi.fixe{padding-bottom:0}
+.kpi .lab{font-size:13px;line-height:1.3}
+.kpi .val{font-size:32px;margin:7px 0 4px}
+.kpis:has([data-fixe]:not([hidden])) .phare .val{font-size:46px}
+.kpi svg{width:calc(100% + 30px);margin:auto -15px 0;height:38px}
+/* Rangées à faire glisser du doigt */
+.etapes,.trois,.trio,.g-grille:not(.g-liste){display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:22px calc(50% - 50vw) 0;padding:2px calc(50vw - 50%) 14px;scroll-padding-inline:calc(50vw - 50%)}
+.etapes::-webkit-scrollbar,.trois::-webkit-scrollbar,.trio::-webkit-scrollbar,.g-grille::-webkit-scrollbar{display:none}
+.etapes>*,.trois>*,.trio>*,.g-grille:not(.g-liste)>*{flex:0 0 min(78vw,320px);scroll-snap-align:start}
+.etapes{padding-inline:20px;scroll-padding-inline:20px}
+.trois,.trio,.g-grille:not(.g-liste){padding-inline:20px;scroll-padding-inline:20px}
+.etape{padding:20px 20px 0;border-radius:22px;gap:8px}
+.etape h3{font-size:23px}
+.etape p{line-height:1.45}
+.etape img{margin-top:auto;width:74%;aspect-ratio:603/700}
+.trois article{padding:20px}
+.g-carte b{font-size:20px}
+.g-carte .g-txt>span:not(.g-tag){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+/* Liste des guides : une ligne par guide */
+.g-liste{gap:10px;margin-top:0}
+.g-liste .g-carte{display:grid;grid-template-columns:96px 1fr;border-radius:18px}
+.g-liste .couv{aspect-ratio:auto;height:100%;min-height:104px}
+.g-liste .couv-img{display:none}
+.g-liste .couv svg{left:50%;top:50%;bottom:auto;width:62px;transform:translate(-50%,-50%) rotate(-7deg)}
+.g-liste .g-txt{padding:14px 16px;gap:7px;justify-content:center}
+.g-liste .g-txt>span:not(.g-tag),.g-liste .g-carte em{display:none}
+.g-liste .g-carte b{font-size:18px;line-height:1.15}
+.g-liste .g-carte .g-tag{font-size:10.5px;padding:2px 8px}
+/* Les cinq critères : une ligne chacun */
+.axes{grid-template-columns:1fr;gap:8px;margin-top:26px}
+.axe,.axe:last-child{grid-column:auto;display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:center;text-align:left;padding:10px 16px;border-radius:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),var(--nuit-2)}
+.axe svg,.axe:last-child svg{width:50px;margin:0;grid-row:span 2}
+.axe h3{font-size:18px;align-self:end}
+.axe p{font-size:14px;margin-top:2px;align-self:start}
+.regarde .deux{gap:24px}
+.radar{max-width:300px;margin-inline:auto}
+/* Texte d'abord, écran ensuite, plus petit */
+.duo,.duo.inverse,.deux-v,.deux-v.inverse{gap:26px}
+.duo.inverse .visuel{order:0}
+.duo .visuel img{width:min(210px,54vw)}
+.duo .cadre{width:min(210px,54vw)}
+.duo .cadre img{width:100%}
+.duo .paire{width:min(320px,82vw);padding-bottom:30px}
+.duo .paire .cadre{width:min(180px,46vw);border-radius:28px}
+.duo ul{margin:16px 0 18px}
+.duo>div:not(.visuel){order:-1}
+.voir{gap:12px;margin-top:24px}
+.voir article{padding:22px;border-radius:22px}
+.voir h3{font-size:23px;margin-bottom:10px}
+.ecoles .carte{padding:24px;border-radius:24px;gap:18px}
+.pas{gap:10px}
+.pas li{padding:14px 16px 14px 60px}
+.pas li::before{left:14px;top:13px}
+.article h2{margin:38px 0 0;font-size:26px}
+.article h2:first-child{margin-top:0}
+.guide h2{font-size:26px;margin:38px 0 4px}
+.g-bref h2{font-size:23px;margin:0 0 12px}
+.g-bref{padding:24px 22px}
+.g-sources h2{font-size:20px;margin:18px 0 0}
+.g-fg .stores{grid-template-columns:1fr}
+/* Bas de page */
+.fin .wrap{padding:44px 0;gap:26px}
+.fin h2{font-size:clamp(34px,10vw,52px)}
+.fin p{font-size:17px;margin:12px 0 20px}
+.fin img[src*="milo"]{width:150px!important;margin-inline:auto}
+.deux-v>.app:first-child{order:1}
+.faq{padding-top:0}
+.fin figure img{aspect-ratio:16/10}
+.pied .wrap{display:grid;gap:20px;padding:28px 0 96px}
+.pied nav:not(.reseaux){display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.pied nav:not(.reseaux) a{padding:8px 0}
+.pied .reseaux{flex-wrap:nowrap;gap:8px}
+.pied .reseaux a{padding:7px 11px 7px 7px;font-size:13px;gap:6px}
+}
+@media(max-width:374px){.marque{font-size:18px;gap:8px}.marque img{width:38px;height:38px}.tete .pastille{font-size:14px;padding:9px 13px}.pied .reseaux{flex-wrap:wrap}.pied nav:not(.reseaux){grid-template-columns:1fr}}
