@@ -501,7 +501,7 @@ a.g-carte:hover .couv svg{transform:rotate(-2deg) scale(1.06)}
 .kpis:has([data-fixe]:not([hidden])) .phare .val{font-size:46px}
 .kpi svg{width:calc(100% + 30px);margin:auto -15px 0;height:38px}
 /* Rangées à faire glisser du doigt */
-.etapes,.trois,.trio,.g-grille:not(.g-liste){display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:22px calc(50% - 50vw) 0;padding:2px calc(50vw - 50%) 14px;scroll-padding-inline:calc(50vw - 50%)}
+.etapes,.trois,.trio,.g-grille:not(.g-liste){display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:22px -20px 0;padding:2px 20px 14px;scroll-padding-inline:20px}
 .etapes::-webkit-scrollbar,.trois::-webkit-scrollbar,.trio::-webkit-scrollbar,.g-grille::-webkit-scrollbar{display:none}
 .etapes>*,.trois>*,.trio>*,.g-grille:not(.g-liste)>*{flex:0 0 min(78vw,320px);scroll-snap-align:start}
 .etapes{padding-inline:20px;scroll-padding-inline:20px}
