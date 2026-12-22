@@ -431,7 +431,7 @@ a.g-carte:hover .couv svg{transform:rotate(-2deg) scale(1.06)}
 .bm-tuiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 34px}
 .bm-tuiles div{background:#fff;border:1px solid #dfe5d6;border-radius:20px;padding:18px}
 .bm-tuiles b{display:block;font-family:var(--titre);font-weight:800;font-size:28px;line-height:1.05;color:var(--nuit)}
-.bm-tuiles span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--brume)}
+.bm-tuiles div>span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--brume)}
 .bm-prog{display:grid;gap:18px;margin-top:8px}
 .bm-ligne{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:14px;align-items:center}
 .bm-ligne>b{font-family:var(--titre);font-size:16px;color:#fff}

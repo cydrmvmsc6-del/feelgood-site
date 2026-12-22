@@ -124,3 +124,20 @@
   });
   maj();
 })();
+
+// 6. Baromètre (22/12/2026) : km, trajets et détection automatique lus au même endroit que l'accueil,
+//    pour que les deux pages affichent toujours la même chose. Sans réponse, la page garde son texte.
+(function () {
+  var cases = document.querySelectorAll('[data-stat]');
+  if (!cases.length || !window.fetch) return;
+  fetch('https://app.feelgoodconduite.fr/api/public/stats', { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) {
+      if (!s || !(s.km >= 1000)) return;
+      cases.forEach(function (c) {
+        var v = s[c.getAttribute('data-stat')];
+        if (typeof v === 'number' && isFinite(v) && v > 0) c.textContent = String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+      });
+    })
+    .catch(function () {});
+})();
