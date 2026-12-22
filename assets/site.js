@@ -141,3 +141,13 @@
     })
     .catch(function () {});
 })();
+
+// 7. Bandeau « 100 000 km » : seulement quand le vrai compteur a passé le cap, et jusqu'à la date de fin.
+(function () {
+  var c = document.getElementById('cap');
+  if (!c || !window.fetch || new Date() >= new Date(c.getAttribute('data-fin') + 'T00:00:00')) return;
+  fetch('https://app.feelgoodconduite.fr/api/public/stats', { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) { if (s && s.km >= Number(c.getAttribute('data-cap'))) c.hidden = false; })
+    .catch(function () {});
+})();
