@@ -570,3 +570,74 @@ a.g-carte:hover .couv svg{transform:rotate(-2deg) scale(1.06)}
 .pied .reseaux a{padding:7px 11px 7px 7px;font-size:13px;gap:6px}
 }
 @media(max-width:374px){.marque{font-size:18px;gap:8px}.marque img{width:38px;height:38px}.tete .pastille{font-size:14px;padding:9px 13px}.pied .reseaux{flex-wrap:wrap}.pied nav:not(.reseaux){grid-template-columns:1fr}}
+
+/* Test « Quel conducteur es-tu ? » (22/12/2026) */
+.tq{padding:30px 0 40px;min-height:430px}
+.tq [hidden]{display:none!important}
+.tq-intro{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.tq-intro>img{width:min(300px,100%);height:auto;margin:auto}
+.tq h1{font-size:clamp(42px,7vw,88px);margin:0 0 18px}
+.tq h1 em,.tq-fin h2 em{font-style:normal;color:var(--citron)}
+.tq .chapo{font-size:clamp(18px,1.7vw,21px);color:#dbe5d8;max-width:30em;margin-bottom:26px}
+.tq .note{font-size:14px;color:var(--voile);margin-top:16px}
+.tq button{font-family:inherit;cursor:pointer}
+.tq .btn{border-width:0}.tq .btn-contour{border-width:1.5px;background:none}
+.tq-go{font-size:19px;padding:9px 30px}
+.tq-defi{display:inline-block;background:#c8f2301f;box-shadow:inset 0 0 0 1px #c8f23066;color:var(--citron);font-weight:700;border-radius:14px;padding:9px 16px;margin-bottom:18px}
+.tq-jeu,.tq-fin{max-width:720px;margin-inline:auto}
+.tq-haut{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:700;color:var(--voile)}
+.tq-barre{flex:1;height:8px;border-radius:8px;background:#ffffff1f;overflow:hidden}
+.tq-barre i{display:block;height:100%;border-radius:8px;background:var(--citron);transition:width .3s}
+.tq-jeu h2{font-size:clamp(25px,3.5vw,38px);line-height:1.12;margin:24px 0 22px;outline:none}
+.tq-rep{display:grid;gap:10px}
+.tq-rep button{text-align:left;color:#fff;background:var(--nuit-2);border:1.5px solid #ffffff26;border-radius:18px;padding:17px 20px;font-size:17px;font-weight:500;line-height:1.35}
+.tq-rep button:hover:not(:disabled){border-color:var(--citron)}
+.tq button:focus-visible,.tq a:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
+.tq-rep button:disabled{cursor:default;color:#c9d4c8}
+.tq-rep .bon{border-color:var(--citron);background:#c8f23024;color:#fff!important}
+.tq-rep .faux{border-color:#ff9d2e;background:#ff9d2e1f;color:#fff!important}
+.tq-rep small{display:block;font-weight:700;font-size:13px;margin-top:4px;color:var(--citron)}
+.tq-rep .faux small{color:#ffb35c}
+.tq-exp{margin-top:16px;color:#dbe5d8;font-size:16.5px;line-height:1.5}
+.tq-jeu .tq-suite{margin-top:18px;background:var(--citron);color:var(--nuit)}
+.tq-carte{background:linear-gradient(180deg,#c8f23026,#c8f23000 60%),var(--nuit-2);box-shadow:inset 0 0 0 1px #c8f23055;border-radius:30px;padding:30px;text-align:center}
+.tq-note{font-family:var(--titre);font-weight:800;font-size:clamp(78px,14vw,120px);line-height:1;letter-spacing:-.04em;color:var(--citron)}
+.tq-note small{font-size:.28em;color:var(--voile);letter-spacing:0}
+.tq-fin h2{font-size:clamp(30px,5vw,48px);margin:6px 0 10px;outline:none}
+.tq-carte>p{color:#dbe5d8;font-size:17px;max-width:30em;margin-inline:auto}
+.tq-axes{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px;text-align:left}
+.tq-axes li{display:grid;grid-template-columns:110px 1fr 56px;gap:12px;align-items:center;font-size:15px}
+.tq-axes span{height:10px;border-radius:9px;background:#ffffff1f;overflow:hidden}
+.tq-axes i{display:block;height:100%;border-radius:9px;background:var(--citron)}
+.tq-axes b{text-align:right}
+.tq-conseil{margin:18px 0 0;color:#dbe5d8;font-size:17px}
+.tq-part{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.tq-part .btn{align-items:center;text-align:center}
+.tq-part .btn-citron{grid-column:span 2;font-size:19px}
+.tq-vrai{margin-top:34px;padding-top:28px;border-top:1px solid #ffffff1f}
+.tq-vrai h3{font-size:28px;margin-bottom:8px}.tq-vrai p{color:var(--voile);margin-bottom:18px}
+.tq-re{display:block;margin:24px auto 0;background:none;border:0;color:#dfe8dc;font-size:16px;text-decoration:underline;text-underline-offset:4px;padding:10px}
+.tq-bas{padding-top:40px}.tq-bas .guide h2:first-child{margin-top:0}
+.guide .tq-petit{font-size:14.5px;color:var(--brume)}
+.tq-bande{padding:34px 0 0}
+.tq-bande a{display:flex;align-items:center;gap:20px;background:var(--citron);color:var(--nuit);border-radius:26px;padding:16px 26px 16px 18px;text-decoration:none}
+.tq-bande img{width:84px;height:84px;object-fit:contain;flex:none}
+.tq-bande span{flex:1;min-width:0}
+.tq-bande b{display:block;font-family:var(--titre);font-weight:800;font-size:28px;line-height:1.1}
+.tq-bande small{display:block;font-size:16px;margin-top:4px}
+.tq-bande i{font-style:normal;font-weight:700;background:var(--nuit);color:#fff;border-radius:99px;padding:12px 20px;white-space:nowrap}
+@media(max-width:820px){
+.tq{padding:18px 0 26px;min-height:0}
+.tq-intro{grid-template-columns:1fr;gap:14px}
+.tq-intro>img{width:180px}
+.tq-go{width:100%;align-items:center}
+.tq-jeu .tq-suite{width:100%;align-items:center}
+.tq-carte{padding:24px 18px;border-radius:24px}
+.tq-axes li{grid-template-columns:98px 1fr 50px;gap:10px;font-size:14px}
+.tq-bande{padding-top:26px}
+.tq-bande a{flex-wrap:wrap;gap:12px 14px;padding:16px;border-radius:22px}
+.tq-bande img{width:62px;height:62px}
+.tq-bande b{font-size:23px}.tq-bande small{font-size:15px}
+.tq-bande i{flex-basis:100%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.tq-barre i{transition:none}}
