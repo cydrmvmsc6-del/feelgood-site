@@ -151,3 +151,16 @@
     .then(function (s) { if (s && s.km >= Number(c.getAttribute('data-cap'))) c.hidden = false; })
     .catch(function () {});
 })();
+
+// 8. Menu fixe : une ombre quand on a défilé ; sur téléphone, le menu se referme si on touche un lien ou la page.
+(function () {
+  var f = document.querySelector('.tete-fixe');
+  if (!f) return;
+  var h = f.querySelector('.tete'), b = f.querySelector('.menu-btn');
+  function maj() { f.classList.toggle('decolle', window.scrollY > 8); }
+  function fermer() { if (h.classList.contains('ouvert')) { h.classList.remove('ouvert'); b.setAttribute('aria-expanded', 'false'); } }
+  window.addEventListener('scroll', maj, { passive: true });
+  document.addEventListener('click', function (e) { if (!f.contains(e.target) || e.target.closest('a')) fermer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+  maj();
+})();
