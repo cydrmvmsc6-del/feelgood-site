@@ -617,6 +617,10 @@ a.g-carte:hover .couv svg{transform:rotate(-2deg) scale(1.06)}
 .tq-part{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .tq-part .btn{align-items:center;text-align:center}
 .tq-part .btn-citron{grid-column:span 2;font-size:19px}
+.tq-aide{margin-top:14px;background:var(--nuit-2);border-radius:22px;padding:18px;text-align:center}
+.tq-aide p{margin:0;color:#dfe8dc;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.tq-aide img{display:block;width:200px;height:auto;margin:0 auto 14px;border-radius:16px}
+.tq-aide .btn{display:inline-flex;margin:0 auto 14px}
 .tq-vrai{margin-top:34px;padding-top:28px;border-top:1px solid #ffffff1f}
 .tq-vrai h3{font-size:28px;margin-bottom:8px}.tq-vrai p{color:var(--voile);margin-bottom:18px}
 .tq-re{display:block;margin:24px auto 0;background:none;border:0;color:#dfe8dc;font-size:16px;text-decoration:underline;text-underline-offset:4px;padding:10px}

@@ -61,6 +61,40 @@
     if (s.getBoundingClientRect().bottom > window.innerHeight) s.scrollIntoView({ block: 'end' });
   }
 
+  // Image de story 1080 x 1920 : portrait, score, profil. Dessinée dans le téléphone, rien n'est envoyé.
+  function charger(src) { return new Promise(function (ok, non) { var m = new Image(); m.onload = function () { ok(m); }; m.onerror = non; m.src = src; }); }
+  function story(p, note) {
+    var T = '"Bricolage Grotesque", sans-serif', S = '"DM Sans", sans-serif';
+    var polices = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 100px ' + T), document.fonts.load('700 40px ' + S), document.fonts.load('400 40px ' + S)]).catch(function () {}) : Promise.resolve();
+    return Promise.all([charger('/assets/profil-' + p[3] + '.webp'), charger('/assets/logo.webp'), polices]).then(function (r) {
+      var c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+      var x = c.getContext('2d');
+      x.fillStyle = '#101a14'; x.fillRect(0, 0, 1080, 1920);
+      var g = x.createRadialGradient(540, 760, 80, 540, 760, 900); g.addColorStop(0, 'rgba(200,242,48,.30)'); g.addColorStop(1, 'rgba(200,242,48,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+      function rond(a, b, l, h, q) { x.beginPath(); x.moveTo(a + q, b); x.arcTo(a + l, b, a + l, b + h, q); x.arcTo(a + l, b + h, a, b + h, q); x.arcTo(a, b + h, a, b, q); x.arcTo(a, b, a + l, b, q); x.closePath(); }
+      function ligne(t, y, taille, police, poids, couleur, max) {
+        do { x.font = poids + ' ' + taille + 'px ' + police; taille -= 2; } while (x.measureText(t).width > (max || 940) && taille > 20);
+        x.fillStyle = couleur; x.fillText(t, 540, y);
+      }
+      x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      ligne('Quel conducteur es-tu ?', 330, 72, T, 800, '#fff');
+      x.save(); rond(230, 390, 620, 620, 64); x.clip(); x.drawImage(r[0], 230, 390, 620, 620); x.restore();
+      // score
+      x.font = '800 250px ' + T; var l1 = x.measureText(String(note)).width; x.font = '800 70px ' + T; var l2 = x.measureText('/100').width;
+      var d = 540 - (l1 + 18 + l2) / 2; x.textAlign = 'left';
+      x.font = '800 250px ' + T; x.fillStyle = '#c8f230'; x.fillText(String(note), d, 1225);
+      x.font = '800 70px ' + T; x.fillStyle = '#c9d4c8'; x.fillText('/100', d + l1 + 18, 1225);
+      x.textAlign = 'center';
+      ligne(p[1], 1335, 92, T, 800, '#fff');
+      ligne('Tu fais mieux ? Fais le test.', 1415, 46, S, 400, '#dfe8dc');
+      // la place de l'autocollant « Lien » reste libre au-dessus de la marque
+      x.save(); x.beginPath(); x.arc(362, 1620, 36, 0, 7); x.clip(); x.drawImage(r[1], 326, 1584, 72, 72); x.restore();
+      x.textAlign = 'left'; x.font = '700 42px ' + S; x.fillStyle = '#fff'; x.fillText('feelgoodconduite.fr', 416, 1634);
+      return new Promise(function (ok, non) { c.toBlob(function (b) { if (b) ok(new File([b], 'quel-conducteur-es-tu-' + note + '.jpg', { type: 'image/jpeg' })); else non(); }, 'image/jpeg', .92); });
+    });
+  }
+
   function resultat() {
     var p = D.profils.filter(function (x) { return total >= x[0]; })[0];
     suivi('Test : terminé', { profil: p[1], score: total });
@@ -104,7 +138,37 @@
     cop.addEventListener('click', function () { suivi('Test : partagé', { moyen: 'copie' }); copier(cop, 'Copier le lien'); });
     var wa = el('a', 'btn btn-contour', 'WhatsApp'); wa.href = 'https://wa.me/?text=' + encodeURIComponent(texte + ' ' + lien); wa.target = '_blank'; wa.rel = 'noopener';
     wa.addEventListener('click', function () { suivi('Test : partagé', { moyen: 'whatsapp' }); });
-    z.appendChild(dfr); z.appendChild(wa); z.appendChild(cop); fin.appendChild(z);
+    var fb = el('a', 'btn btn-contour', 'Facebook'); fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(lien); fb.target = '_blank'; fb.rel = 'noopener';
+    fb.addEventListener('click', function () { suivi('Test : partagé', { moyen: 'facebook' }); });
+    // Instagram n'accepte pas de lien depuis un site : on prépare une image de story avec le score.
+    var ig = el('button', 'btn btn-contour', 'Instagram'); ig.type = 'button';
+    var aide = el('div', 'tq-aide'); aide.hidden = true; aide.setAttribute('role', 'status');
+    var image = null;
+    story(p, total).then(function (f) { image = f; }, function () {});
+    ig.addEventListener('click', function () {
+      suivi('Test : partagé', { moyen: 'instagram' });
+      var copie = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(lien).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
+      var tactile = /iPhone|iPad|Android/i.test(navigator.userAgent) || window.matchMedia('(pointer: coarse)').matches, direct = false;
+      if (image && tactile && navigator.canShare && navigator.canShare({ files: [image] })) {
+        direct = true;
+        navigator.share({ files: [image] }).catch(function (e) { if (e && e.name !== 'AbortError') montrer(false); });
+      }
+      copie.then(function (ok) { colle = ok; montrer(direct); });
+    });
+    var colle = false, vue = null;
+    function montrer(direct) {
+      aide.textContent = ''; aide.hidden = false;
+      if (!image) { aide.appendChild(el('p', '', 'L\u2019image n\u2019a pas pu être créée. Fais une capture d\u2019écran de ton résultat et mets-la en story.')); return; }
+      if (!direct) {
+        vue = vue || URL.createObjectURL(image);
+        var im = el('img'); im.src = vue; im.alt = 'Ta story : ' + total + '/100, ' + p[1]; im.width = 1080; im.height = 1920; aide.appendChild(im);
+        var tl = el('a', 'btn btn-citron', 'Enregistrer l\u2019image'); tl.href = vue; tl.download = image.name;
+        aide.appendChild(tl);
+      }
+      aide.appendChild(el('p', '', (direct ? 'Choisis Instagram, puis Story.' : 'Enregistre l\u2019image, puis mets-la en story.') + ' Ajoute l\u2019autocollant «\u00a0Lien\u00a0» et ' + (colle ? 'colle l\u2019adresse : elle est déjà copiée.' : 'mets cette adresse : ' + lien)));
+      if (!direct) aide.scrollIntoView({ block: 'nearest' });
+    }
+    z.appendChild(dfr); z.appendChild(fb); z.appendChild(ig); z.appendChild(wa); z.appendChild(cop); fin.appendChild(z); fin.appendChild(aide);
 
     // Vers l'appli
     var v = el('div', 'tq-vrai');
