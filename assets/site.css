@@ -617,6 +617,15 @@ a.g-carte:hover .couv svg{transform:rotate(-2deg) scale(1.06)}
 .tq-part{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .tq-part .btn{align-items:center;text-align:center}
 .tq-part .btn-citron{grid-column:span 2;font-size:19px}
+.tq-part .btn-contour{flex-direction:row;align-items:center;justify-content:center;gap:10px;padding-inline:10px}
+.tq-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff24}
+.tq-ic svg{width:17px;height:17px;fill:#fff;display:block}
+.tq-fb{background:#0866ff}.tq-fb svg{width:23px;height:23px}
+.tq-wa{background:#25d366}
+.tq-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.tq-lib{white-space:nowrap}
+@media(max-width:820px){.tq-part .btn-contour{gap:8px;padding-inline:4px;font-size:16px}}
+@media(max-width:374px){.tq-part .btn-contour{gap:6px;font-size:14px}.tq-ic{width:26px;height:26px}.tq-ic svg{width:15px;height:15px}.tq-fb svg{width:20px;height:20px}}
 .tq-aide{margin-top:14px;background:var(--nuit-2);border-radius:22px;padding:18px;text-align:center}
 .tq-aide p{margin:0;color:#dfe8dc;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
 .tq-aide img{display:block;width:200px;height:auto;margin:0 auto 14px;border-radius:16px}
