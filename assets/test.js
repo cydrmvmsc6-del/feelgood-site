@@ -113,6 +113,20 @@
       li.appendChild(document.createTextNode(D.axes[k][0])); li.appendChild(s); li.appendChild(el('b', '', axes[k] + '/20')); u.appendChild(li);
     });
     c.appendChild(u); fin.appendChild(c);
+
+    // Vers l'appli, juste sous le score : le bon store selon le téléphone, les deux sur ordinateur
+    var v = el('div', 'tq-vrai'), vt = el('div');
+    vt.appendChild(el('h3', '', total + ' au test. Et en vrai, sur la route\u00a0?'));
+    vt.appendChild(el('p', '', 'L\u2019appli note tes vrais trajets sur 100, toute seule. Gratuit.'));
+    v.appendChild(vt);
+    var st = el('div', 'stores'), ua = navigator.userAgent, android = /Android/i.test(ua), iphone = /iPhone|iPad|iPod/i.test(ua);
+    [['https://apps.apple.com/fr/app/feelgood-conduite/id6808385275', 'App Store', 'Test : App Store', !android],
+     ['https://play.google.com/store/apps/details?id=com.base6a0378f1a863c7c3ea00c725.app', 'Google Play', 'Test : Google Play', !iphone]].forEach(function (x) {
+      if (!x[3]) return;
+      var a = el('a', 'btn btn-nuit', android || iphone ? 'Télécharger l\u2019appli' : x[1]); a.href = x[0];
+      a.addEventListener('click', function () { suivi(x[2]); }); st.appendChild(a);
+    });
+    v.appendChild(st); fin.appendChild(v);
     if (axes[pire] < 20) {
       var a = D.axes[pire], co = el('p', 'tq-conseil');
       co.appendChild(el('b', '', 'Le conseil de Milo : ')); co.appendChild(document.createTextNode(a[1] + ' '));
@@ -178,17 +192,6 @@
     });
     z.appendChild(dfr); z.appendChild(fb); z.appendChild(ig); z.appendChild(wa); z.appendChild(cop); fin.appendChild(z); fin.appendChild(aide);
 
-    // Vers l'appli
-    var v = el('div', 'tq-vrai');
-    v.appendChild(el('h3', '', 'Et en vrai, tu ferais combien ?'));
-    v.appendChild(el('p', '', 'FeelGood Conduite note chacun de tes trajets sur 100, sans boîtier et sans rien lancer. Gratuit.'));
-    var st = el('div', 'stores');
-    [['btn btn-citron', 'https://apps.apple.com/fr/app/feelgood-conduite/id6808385275', 'Télécharger sur', 'l\u2019App Store', 'Test : App Store'],
-     ['btn btn-contour', 'https://play.google.com/store/apps/details?id=com.base6a0378f1a863c7c3ea00c725.app', 'Disponible sur', 'Google Play', 'Test : Google Play']].forEach(function (x) {
-      var a = el('a', x[0]); a.href = x[1]; a.appendChild(el('small', '', x[2])); a.appendChild(document.createTextNode(x[3]));
-      a.addEventListener('click', function () { suivi(x[4]); }); st.appendChild(a);
-    });
-    v.appendChild(st); fin.appendChild(v);
     var re = el('button', 'tq-re', 'Refaire le test'); re.type = 'button'; re.addEventListener('click', commencer); fin.appendChild(re);
     haut(); t.focus({ preventScroll: true });
   }
