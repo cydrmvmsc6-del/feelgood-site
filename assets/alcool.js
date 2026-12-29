@@ -13,7 +13,7 @@
   }
   function heure(d) { return d.getHours() + '\u00a0h' + (d.getMinutes() ? ' ' + ('0' + d.getMinutes()).slice(-2) : ''); }
   // Toujours la date complète : « demain » serait ambigu à 1 h du matin.
-  function jour(d) { return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function jour(d) { return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er '); }
   function calc() {
     var r = $('al-r'), n = verres(), kg = +$('al-p').value, m = new Date(), d = dernier(m);
     $('al-pv').textContent = kg + ' kg';
@@ -25,7 +25,7 @@
     if (!f.getHours() && !f.getMinutes()) f = new Date(+f + 18e5);
     var duree = Math.floor(h) + '\u00a0h' + (h % 1 ? ' 30' : '');
     var aide = n >= 8 ? "<p>Quelqu'un a trop bu, ne répond plus ou respire mal ? Couche-le sur le côté, reste avec lui et appelle le 15 ou le 112.</p>" : '';
-    if (f > m) r.innerHTML = '<p class="al-k">Pas de volant avant, au minimum</p><p class="al-g">' + jour(f) + ' à ' + heure(f) + '</p><p>Soit au moins ' + duree + ' après ton dernier verre. Si tu bois encore, tout est à recalculer.</p><p>Même à cette heure-là, au moindre doute, tu ne conduis pas : dors sur place, appelle un proche ou un taxi.</p>' + aide;
+    if (f > m) r.innerHTML = '<p class="al-k">Pas de volant avant, au minimum</p><p class="al-g">' + jour(f) + ' à\u00a0' + heure(f) + '</p><p>Soit au moins ' + duree + ' après ton dernier verre. Si tu bois encore, tout est à recalculer.</p><p>Même à cette heure-là, au moindre doute, tu ne conduis pas : dors sur place, appelle un proche ou un taxi.</p>' + aide;
     else r.innerHTML = '<p class="al-k">Le délai minimum est passé</p><p class="al-g">Mais ce n\'est pas un feu vert.</p><p>Seul un éthylotest mesure ton taux. Fatigue, gueule de bois, doute, ou autre chose que de l\'alcool : tu ne conduis pas.</p>' + aide;
     if (!compte) { compte = true; try { window.umami && window.umami.track('Calculateur alcool : utilisé'); } catch (e) {} }
   }
