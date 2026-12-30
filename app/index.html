@@ -21,6 +21,8 @@
   var done = false;
   function go() { if (!done) { done = true; location.replace(dest); } }
   var source = new URLSearchParams(location.search).get('utm_source') || 'direct';
+  // Même compte dans notre page de suivi, onglet « Provenance » (30/12/2026) : un total par jour, rien de personnel
+  try { navigator.sendBeacon('https://app.feelgoodconduite.fr/api/public/provenance?k=lien&r=' + encodeURIComponent(source)); } catch (e) {}
   function waitUmami(n) {
     if (window.umami && window.umami.track) {
       try { window.umami.track('clic-app-store', { source: source, appareil: /Android/i.test(navigator.userAgent) ? 'android' : 'autre' }); } catch (e) {}

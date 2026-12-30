@@ -164,3 +164,11 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
   maj();
 })();
+
+// 9. Boutons « Télécharger » (30/12/2026) : comptés aussi dans notre page de suivi, onglet « Provenance ».
+//    Un total par page et par jour ; aucun identifiant n'est envoyé ni gardé.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="apps.apple.com"], a[href*="play.google.com/store"]');
+  if (!a || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon('https://app.feelgoodconduite.fr/api/public/provenance?k=site&r=' + encodeURIComponent(location.pathname.replace(/index\.html$/, ''))); } catch (err) {}
+}, true);
